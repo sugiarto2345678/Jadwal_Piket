@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Piket</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">PENGELOLA JADWAL</div>
+      <h1>Jadwal Piket</h1>
+      <p class="subtitle">Atur petugas, rotasi, dan tanggal kosong dalam satu kalender.</p>
+    </div>
+    <div class="top-actions">
+      <button id="printBtn" class="btn secondary">Cetak</button>
+      <button id="exportBtn" class="btn secondary">Backup</button>
+      <button id="importBtn" class="btn secondary">Restore</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="calendar-card">
+      <div class="calendar-head">
+        <div>
+          <div class="eyebrow">KALENDER</div>
+          <h2 id="monthTitle">Bulan Tahun</h2>
+        </div>
+        <div class="month-controls">
+          <button id="prevMonth" class="icon-btn" aria-label="Bulan sebelumnya">‹</button>
+          <button id="todayBtn" class="btn secondary small">Hari ini</button>
+          <button id="nextMonth" class="icon-btn" aria-label="Bulan berikutnya">›</button>
+        </div>
+      </div>
+      <div class="calendar-grid weekdays">
+        <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+      </div>
+      <div id="calendar" class="calendar-grid"></div>
+      <div class="legend">
+        <span><i class="dot assigned"></i>Ada petugas</span>
+        <span><i class="dot empty"></i>Belum diisi</span>
+        <span><i class="dot blank"></i>Ditandai kosong</span>
+      </div>
+    </section>
+
+    <aside class="side-column">
+      <section class="panel detail-panel">
+        <div class="panel-title-row">
+          <div>
+            <div class="eyebrow">DETAIL TANGGAL</div>
+            <h2 id="selectedTitle">Pilih tanggal</h2>
+          </div>
+          <span id="dateStatus" class="status">-</span>
+        </div>
+        <p id="dateHint" class="muted">Pilih salah satu tanggal pada kalender untuk mengelola petugas.</p>
+        <div id="assignedList" class="assigned-list"></div>
+
+        <div class="form-block">
+          <label for="rosterSelect">Ambil dari daftar nama</label>
+          <div class="inline-form">
+            <select id="rosterSelect"><option value="">Pilih nama...</option></select>
+            <button id="addFromRoster" class="btn primary">Tambah</button>
+          </div>
+          <label for="manualName">Atau ketik nama baru untuk tanggal ini</label>
+          <div class="inline-form">
+            <input id="manualName" type="text" placeholder="Nama petugas">
+            <input id="manualColor" type="color" value="#3978d5" title="Warna nama">
+            <button id="addManual" class="btn primary">Tambah</button>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button id="toggleBlank" class="btn warning">Tandai kosong</button>
+          <button id="clearDate" class="btn text-btn">Kosongkan petugas</button>
+        </div>
+      </section>
+
+      <section class="panel roster-panel">
+        <div class="panel-title-row">
+          <div>
+            <div class="eyebrow">DAFTAR ROTASI</div>
+            <h2>Petugas</h2>
+          </div>
+          <span id="rosterCount" class="count">0 nama</span>
+        </div>
+        <p class="muted">Urutan di sini menjadi urutan pengisian otomatis.</p>
+        <div class="roster-form">
+          <input id="newRosterName" type="text" placeholder="Nama petugas">
+          <input id="newRosterColor" type="color" value="#3978d5" title="Warna nama">
+          <button id="addRoster" class="btn primary">Tambah</button>
+        </div>
+        <ol id="rosterList" class="roster-list"></ol>
+        <div class="settings-row">
+          <label for="peoplePerDay">Petugas per tanggal</label>
+          <input id="peoplePerDay" type="number" min="1" max="20" value="2">
+        </div>
+        <button id="generateBtn" class="btn generate">Isi otomatis bulan ini</button>
+        <p class="tiny muted">Pengisian otomatis mengganti jadwal pada bulan yang sedang dibuka. Tanggal yang ditandai kosong akan dilewati.</p>
+      </section>
+    </aside>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
